@@ -4,49 +4,43 @@
   --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --color-rog-red: #ff004c;
-  --color-rog-volt: #a3ff12;
-  --color-rog-cyan: #00e5ff;
-  --color-rog-violet: #8b5cf6;
-  --color-eclipse-950: #07080b;
-  --color-eclipse-900: #0d1016;
-  --color-eclipse-800: #161b24;
-  --color-eclipse-700: #232a37;
+  --color-rog-accent: #ff004c;
+  --color-charcoal-950: #0f1115;
+  --color-charcoal-900: #14171d;
+  --color-charcoal-800: #181b22;
+  --color-charcoal-700: #232834;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #07080b;
-  color: #f3f5f8;
+  background-color: #0f1115;
+  color: #f4f6f9;
 }
 
 body {
-  background-color: #07080b;
-  color: #f3f5f8;
+  background-color: #0f1115;
+  color: #f4f6f9;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Signature ROG diagonal cyber grid */
 .rog-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-/* Subtle diagonal slash texture matching the Eclipse Gray lid */
 .rog-slash-overlay {
   background: repeating-linear-gradient(
     -32deg,
     transparent,
-    transparent 24px,
-    rgba(255, 255, 255, 0.018) 24px,
-    rgba(255, 255, 255, 0.018) 25px
+    transparent 26px,
+    rgba(255, 255, 255, 0.016) 26px,
+    rgba(255, 255, 255, 0.016) 27px
   );
 }
 
-/* Animated Aura Sync RGB lightbar */
 @keyframes auraFlow {
   0% {
     background-position: 0% 50%;
@@ -60,12 +54,37 @@ body {
 }
 
 .aura-rgb-bar {
-  background: linear-gradient(90deg, #ff004c, #8b5cf6, #00e5ff, #a3ff12, #ff004c);
-  background-size: 280% 100%;
-  animation: auraFlow 6s ease infinite;
+  background: linear-gradient(90deg, #ff004c, #ff336f, #ff004c, #b80037, #ff004c);
+  background-size: 260% 100%;
+  animation: auraFlow 7s ease infinite;
 }
 
-/* Sharp chamfered corner clip used across ROG industrial UI */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.animate-airflow {
+  stroke-dasharray: 8 6;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+@keyframes soundPulse {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-bar {
+  animation: soundPulse 0.85s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
 .rog-clip {
   clip-path: polygon(
     0 0,
@@ -88,16 +107,15 @@ body {
   );
 }
 
-/* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #07080b;
+  background: #0f1115;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232a37;
+  background: #272c38;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ASUS ROG Strix G16 | Eclipse Gray · Volt Green Edition",
+  title: "ASUS ROG Strix G16 (2025) G615JMX-0071C14900HX | Official Showcase",
   description:
-    "Discover the ASUS ROG Strix G16 gaming laptop. Configure Intel Core HX CPUs, NVIDIA GeForce RTX GPUs, DDR5 memory, and 240Hz ROG Nebula Display with live pricing powered by Next.js, FastAPI, and PostgreSQL.",
+    "Explore the ASUS ROG Strix G16 (2025) G615JMX-0071C14900HX: Intel Core i9-14900HX, NVIDIA GeForce RTX 5060 115W TGP, 16-inch 2.5K 300Hz ROG Nebula Display, 2TB PCIe 4.0 SSD, End-to-End Vapor Chamber Cooling, Wi-Fi 7, and Thunderbolt 4.",
 };
 
 export default function RootLayout({
@@ -36,7 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${orbitron.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="font-sans antialiased bg-[#07080b] text-[#f3f5f8] selection:bg-[#ff004c] selection:text-white">
+      <body className="font-sans antialiased bg-[#0F1115] text-[#F4F6F9] selection:bg-[#FF004C] selection:text-white">
         {children}
       </body>
     </html>

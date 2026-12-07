@@ -1,79 +1,53 @@
-# ASUS ROG Strix G16 — Full-Stack Marketing & Interactive Configurator
+# ASUS ROG Strix G16 (2025) `G615JMX-0071C14900HX` — Full-Stack Landing Page
 
-A full-stack product landing page and live hardware configurator for the **ASUS ROG Strix G16 (Eclipse Gray · Volt Green Edition)** built with:
+Dedicated marketing showcase for the **ASUS ROG Strix G16 (2025) — Model `G615JMX-0071C14900HX`** structured around the 7-section blueprint in `landing-page-content-structure.docx`.
 
 - **Frontend:** Next.js 15 (App Router, React 19, TypeScript) + Tailwind CSS v4
-- **Backend:** Python FastAPI (deployed as a Vercel Serverless Function at `/api/py/*`)
+- **Backend:** Python FastAPI (`/api/py/*`)
 - **Database:** PostgreSQL via SQLAlchemy 2.0 (`psycopg2-binary`), with automatic local SQLite fallback when `DATABASE_URL` is unset
 
 ---
 
-## Features
+## Model Exclusivity (`G615JMX-0071C14900HX`)
 
-1. **Interactive Hero Showcase** — Uses the ROG Strix G16 product visual with 5 clickable hardware inspection hotspots.
-2. **Engineering Architecture Grid** — Tri-Fan Liquid Metal cooling, 240Hz ROG Nebula Display, Translucent WASD + NumberPad, and 90Wh / Thunderbolt 4 I/O.
-3. **Interactive Hardware Lab** — Live Aura Sync RGB rear lightbar simulator + working capacitive ROG NumberPad touchpad demo.
-4. **Live DB-Backed Configurator** — Configure CPU, GPU, RAM, NVMe Storage, and Display; every change calls `POST /api/py/configure` to compute authoritative pricing, monthly financing, ROG Performance Index, 1440p FPS benchmarks, and thermal headroom.
-5. **Save & Load Custom Builds** — Persist builds to PostgreSQL via `POST /api/py/builds` with unique shareable build codes (e.g. `STRIX-A1B2C3`) and reload any saved build in one click.
+- **CPU:** Intel® Core™ i9-14900HX (24 Cores / 32 Threads, up to 5.8 GHz, 36MB Cache)
+- **GPU:** NVIDIA® GeForce RTX™ 5060 Laptop GPU (8GB GDDR7, 115W Max TGP w/ Dynamic Boost, DLSS 4)
+- **Display:** 16" 2.5K WQXGA (2560×1600) 16:10 ROG Nebula Display · 300Hz · 3ms · 500 nits · 100% DCI-P3 · Pantone Validated · AGLR · G-SYNC
+- **Storage:** 2TB M.2 NVMe™ PCIe® 4.0 SSD (+ Secondary Open M.2 Bay)
+- **Memory:** Dual-channel DDR5-5600MHz SO-DIMM (2× Upgradeable Slots, up to 64GB)
+- **Cooling:** End-to-End Vapor Chamber · Sandwiched Full-Width Rear Heatsink · Tri-Fan · Conductonaut Extreme Liquid Metal
+- **Audio:** Dual Smart Amp w/ Dolby Atmos · Hi-Res Audio Certified · Two-Way AI Noise Cancelation
+- **Battery:** 90Wh Flight-Safe Li-ion · 0–50% in 30 min · 100W USB-C PD · MUX Switch + NVIDIA Advanced Optimus
+- **Ports & Wireless:** 1× Thunderbolt™ 4 (40Gbps), 1× USB-C 3.2 Gen 2 (DP/100W PD), 3× USB-A 3.2 Gen 2, 1× HDMI 2.1 FRL, 1× 2.5G RJ45 LAN, 1× 3.5mm Audio, Wi-Fi 7, Bluetooth® 5.4
+- **OS:** Windows 11 Pro
 
 ---
 
-## Project Structure
+## 7-Section Content Architecture
 
-```text
-Website_Intern/
-├── api/
-│   ├── database.py      # PostgreSQL / SQLAlchemy engine (NullPool on Vercel)
-│   ├── models.py        # laptops, config_options, saved_builds ORM tables
-│   ├── schemas.py       # Pydantic v2 request/response contracts
-│   ├── seed.py          # Idempotent ROG Strix G16 catalog & option seeder
-│   └── index.py         # FastAPI app entrypoint (/api/py/*)
-├── public/images/
-│   └── rog-strix-g16.jpg
-├── sql/
-│   └── schema.sql       # Reference PostgreSQL DDL
-├── src/
-│   ├── app/             # Next.js App Router (layout, globals, page)
-│   ├── components/      # Navbar, Hero, Engineering, InteractiveLab, Configurator, Specs, Footer
-│   └── types/           # TypeScript API types
-├── next.config.ts       # Proxies /api/py/* -> http://127.0.0.1:8000 in dev
-├── vercel.json          # Routes /api/py/* -> /api/index.py on Vercel
-├── requirements.txt     # Python dependencies for local + Vercel Python runtime
-└── package.json         # Next.js dependencies
-```
+1. **01 Performance & Spec** — Interactive FPS Benchmark Toggle (`1080p Competitive` vs `2.5K Ultra + RT`) backed by PostgreSQL/FastAPI
+2. **02 Screen** — Draggable Split-Screen Slider (`60Hz Blur vs. 300Hz Nebula` & `SDR vs. Dolby Vision HDR`)
+3. **03 Cooling** — Interactive X-Ray Airflow Cutaway + Acoustic Mode Switcher (`0dB Ambient` / `Silent` / `Performance` / `Turbo 115W`)
+4. **04 Audio** — Radiating Sound-Wave Visualizer + Live Web Audio API `Two-Way AI Noise Cancel: OFF vs. ON` Demo
+5. **05 Battery** — 3-Stat Power Strip + 280W Desk Brick vs. Pocket 100W USB-C Charger + NVIDIA Advanced Optimus Switcher
+6. **06 Software** — Interactive ROG Armoury Crate Control Center (`Performance`, `Fan Curve`, `RGB Sync`)
+7. **07 Ports & Connectivity** — Interactive 3-Angle Chassis Diagram (`Left Edge`, `Right Edge`, `Rear Edge`) with clickable port specs
+8. **Official Spec Sheet & Priority Reservation** — Single-SKU verification card + FastAPI/PostgreSQL priority reservation form (`POST /api/py/inquiries`)
 
 ---
 
 ## Run Locally
 
-### 1. Start the FastAPI Backend (Terminal 1)
 ```powershell
+# Terminal 1 — FastAPI Backend
 .\.venv\Scripts\python.exe -m uvicorn api.index:app --reload --port 8000
-```
-- Swagger API Docs: `http://127.0.0.1:8000/api/py/docs`
-- Health Check: `http://127.0.0.1:8000/api/py/health`
 
-*(Optional)* To connect a local or cloud **PostgreSQL** database locally, copy `.env.example` to `.env.local` and set `DATABASE_URL`:
-```env
-DATABASE_URL=postgresql://user:password@host:5432/dbname?sslmode=require
-```
-Tables and seed data are created automatically on first request.
-
-### 2. Start the Next.js Frontend (Terminal 2)
-```powershell
+# Terminal 2 — Next.js Frontend
 npm.cmd run dev
 ```
-Open `http://localhost:3000`.
 
----
+## Deploy to Vercel + PostgreSQL
 
-## Deploy to Vercel with PostgreSQL
-
-1. **Push this project to a GitHub repository.**
-2. **Import the repo in Vercel** (`https://vercel.com/new`):
-   - Framework Preset: **Next.js** (auto-detected).
-   - `vercel.json` automatically deploys `api/index.py` as a Python Serverless Function and routes `/api/py/*` to FastAPI.
-3. **Connect a Managed PostgreSQL Database:**
-   - In your Vercel project dashboard, go to **Storage → Create Database → Neon (Serverless Postgres)** or **Supabase**.
-   - Connect it to your project so `DATABASE_URL` (or `POSTGRES_URL`) is injected into Environment Variables automatically.
-4. **Deploy / Redeploy** — FastAPI will automatically initialize the PostgreSQL tables, seed the ROG Strix G16 catalog, and show `FastAPI · PostgreSQL` in the live navbar badge!
+1. Push to GitHub and import into Vercel.
+2. Connect a managed PostgreSQL database (**Neon** or **Supabase**) via Vercel Storage so `DATABASE_URL` is injected automatically.
+3. Deploy — `vercel.json` automatically deploys `api/index.py` at `/api/py/*` alongside the Next.js frontend.
