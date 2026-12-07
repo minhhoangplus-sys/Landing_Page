@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-rog-red: #ff004c;
+  --color-rog-volt: #a3ff12;
+  --color-rog-cyan: #00e5ff;
+  --color-rog-violet: #8b5cf6;
+  --color-eclipse-950: #07080b;
+  --color-eclipse-900: #0d1016;
+  --color-eclipse-800: #161b24;
+  --color-eclipse-700: #232a37;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #07080b;
+  color: #f3f5f8;
+}
+
+body {
+  background-color: #07080b;
+  color: #f3f5f8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature ROG diagonal cyber grid */
+.rog-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle diagonal slash texture matching the Eclipse Gray lid */
+.rog-slash-overlay {
+  background: repeating-linear-gradient(
+    -32deg,
+    transparent,
+    transparent 24px,
+    rgba(255, 255, 255, 0.018) 24px,
+    rgba(255, 255, 255, 0.018) 25px
+  );
+}
+
+/* Animated Aura Sync RGB lightbar */
+@keyframes auraFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.aura-rgb-bar {
+  background: linear-gradient(90deg, #ff004c, #8b5cf6, #00e5ff, #a3ff12, #ff004c);
+  background-size: 280% 100%;
+  animation: auraFlow 6s ease infinite;
+}
+
+/* Sharp chamfered corner clip used across ROG industrial UI */
+.rog-clip {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.rog-clip-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 9px) 0,
+    100% 9px,
+    100% 100%,
+    9px 100%,
+    0 calc(100% - 9px)
+  );
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07080b;
+}
+::-webkit-scrollbar-thumb {
+  background: #232a37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff004c;
+}

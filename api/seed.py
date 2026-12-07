@@ -1,0 +1,273 @@
+from sqlalchemy.orm import Session
+
+from api.models import ConfigOption, Laptop, SavedBuild
+
+LAPTOP_SLUG = "rog-strix-g16"
+
+
+def seed_database(db: Session) -> None:
+    """Idempotently seed the ASUS ROG Strix G16 catalog and configuration options."""
+    existing = db.query(Laptop).filter(Laptop.slug == LAPTOP_SLUG).first()
+    if existing:
+        return
+
+    laptop = Laptop(
+        slug=LAPTOP_SLUG,
+        name="ASUS ROG Strix G16",
+        series="ROG STRIX",
+        edition="Eclipse Gray · Volt Green Edition",
+        tagline="Raise Your Game. Carry Your Squad.",
+        description=(
+            "Engineered for esports precision and AAA dominance, the ROG Strix G16 combines "
+            "a full-width rear Tri-Fan heatsink, Conductonaut Extreme liquid metal cooling, "
+            "an illuminated glass NumberPad touchpad, translucent WASD command keys, and a "
+            "240Hz ROG Nebula Display inside a sculpted Eclipse Gray chassis with Volt Green accents."
+        ),
+        base_price=1399,
+        base_weight_kg=2.5,
+        battery_wh=90,
+        image_url="/images/rog-strix-g16.jpg",
+    )
+    db.add(laptop)
+    db.flush()
+
+    options = [
+        # CPU
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="cpu",
+            code="cpu-i7-13650hx",
+            label="Intel Core i7-13650HX",
+            short_label="Core i7-13650HX",
+            spec_detail="14 Cores (6P + 8E) · Up to 4.9 GHz · 24MB Cache",
+            price_delta=0,
+            perf_score=76,
+            tdp_watts=55,
+            badge="INCLUDED",
+            is_default=False,
+            sort_order=1,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="cpu",
+            code="cpu-i9-14900hx",
+            label="Intel Core i9-14900HX",
+            short_label="Core i9-14900HX",
+            spec_detail="24 Cores (8P + 16E) · Up to 5.8 GHz · 36MB Smart Cache",
+            price_delta=250,
+            perf_score=93,
+            tdp_watts=65,
+            badge="RECOMMENDED",
+            is_default=True,
+            sort_order=2,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="cpu",
+            code="cpu-ultra9-275hx",
+            label="Intel Core Ultra 9 275HX",
+            short_label="Core Ultra 9 275HX",
+            spec_detail="24 Cores · Integrated AI NPU · Up to 5.4 GHz · 36MB Cache",
+            price_delta=450,
+            perf_score=99,
+            tdp_watts=65,
+            badge="FLAGSHIP",
+            is_default=False,
+            sort_order=3,
+        ),
+        # GPU
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="gpu",
+            code="gpu-rtx-4060",
+            label="NVIDIA GeForce RTX 4060 Laptop GPU",
+            short_label="RTX 4060 · 8GB",
+            spec_detail="8GB GDDR6 · 140W Max TGP · MUX Switch + DLSS 3.5",
+            price_delta=0,
+            perf_score=74,
+            tdp_watts=140,
+            badge="INCLUDED",
+            is_default=False,
+            sort_order=1,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="gpu",
+            code="gpu-rtx-4070",
+            label="NVIDIA GeForce RTX 4070 Laptop GPU",
+            short_label="RTX 4070 · 8GB",
+            spec_detail="8GB GDDR6 · 140W Max TGP · Advanced Optimus + Frame Gen",
+            price_delta=300,
+            perf_score=87,
+            tdp_watts=140,
+            badge="BEST VALUE",
+            is_default=True,
+            sort_order=2,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="gpu",
+            code="gpu-rtx-4080",
+            label="NVIDIA GeForce RTX 4080 Laptop GPU",
+            short_label="RTX 4080 · 12GB",
+            spec_detail="12GB GDDR6 · 175W Max TGP · Extreme Ray Tracing Power",
+            price_delta=850,
+            perf_score=99,
+            tdp_watts=175,
+            badge="FLAGSHIP",
+            is_default=False,
+            sort_order=3,
+        ),
+        # RAM
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="ram",
+            code="ram-16gb-ddr5",
+            label="16GB DDR5-5600MHz",
+            short_label="16GB DDR5",
+            spec_detail="2×8GB Dual-Channel SO-DIMM · User Upgradeable",
+            price_delta=0,
+            perf_score=78,
+            tdp_watts=0,
+            badge="INCLUDED",
+            is_default=False,
+            sort_order=1,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="ram",
+            code="ram-32gb-ddr5",
+            label="32GB DDR5-5600MHz",
+            short_label="32GB DDR5",
+            spec_detail="2×16GB Dual-Channel SO-DIMM · Stream + Play Ready",
+            price_delta=140,
+            perf_score=93,
+            tdp_watts=0,
+            badge="RECOMMENDED",
+            is_default=True,
+            sort_order=2,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="ram",
+            code="ram-64gb-ddr5",
+            label="64GB DDR5-5600MHz",
+            short_label="64GB DDR5",
+            spec_detail="2×32GB Dual-Channel SO-DIMM · Unreal Engine & 4K Pro",
+            price_delta=340,
+            perf_score=100,
+            tdp_watts=0,
+            badge="CREATOR PRO",
+            is_default=False,
+            sort_order=3,
+        ),
+        # Storage
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="storage",
+            code="ssd-1tb-gen4",
+            label="1TB PCIe 4.0 NVMe M.2 SSD",
+            short_label="1TB NVMe Gen4",
+            spec_detail="Up to 7,000 MB/s Read · Plus 1 Free M.2 Expansion Slot",
+            price_delta=0,
+            perf_score=84,
+            tdp_watts=0,
+            badge="INCLUDED",
+            is_default=False,
+            sort_order=1,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="storage",
+            code="ssd-2tb-gen4",
+            label="2TB PCIe 4.0 NVMe M.2 SSD",
+            short_label="2TB NVMe Gen4",
+            spec_detail="Up to 7,200 MB/s Read · Space for 25+ AAA Titles",
+            price_delta=160,
+            perf_score=93,
+            tdp_watts=0,
+            badge="RECOMMENDED",
+            is_default=True,
+            sort_order=2,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="storage",
+            code="ssd-4tb-raid0",
+            label="4TB RAID 0 Dual PCIe 4.0 NVMe",
+            short_label="4TB RAID 0",
+            spec_detail="2×2TB Performance Striped Array · Instant Level Loads",
+            price_delta=420,
+            perf_score=100,
+            tdp_watts=0,
+            badge="MAX SPEED",
+            is_default=False,
+            sort_order=3,
+        ),
+        # Display
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="display",
+            code="disp-fhd-165hz",
+            label='16" FHD+ 165Hz (1920×1200)',
+            short_label='16" FHD+ 165Hz',
+            spec_detail="16:10 IPS-Level · 100% sRGB · G-SYNC · Anti-Glare",
+            price_delta=0,
+            perf_score=82,
+            tdp_watts=0,
+            badge="INCLUDED",
+            is_default=False,
+            sort_order=1,
+        ),
+        ConfigOption(
+            laptop_id=laptop.id,
+            category="display",
+            code="disp-nebula-240hz",
+            label='16" ROG Nebula QHD+ 240Hz (2560×1600)',
+            short_label='16" Nebula 240Hz',
+            spec_detail="16:10 · 3ms · 500 nits · 100% DCI-P3 · Pantone Validated",
+            price_delta=200,
+            perf_score=100,
+            tdp_watts=0,
+            badge="ROG NEBULA",
+            is_default=True,
+            sort_order=2,
+        ),
+    ]
+    db.add_all(options)
+    db.flush()
+
+    sample_builds = [
+        SavedBuild(
+            build_code="STRIX-PRO240",
+            laptop_id=laptop.id,
+            cpu_code="cpu-i9-14900hx",
+            gpu_code="gpu-rtx-4070",
+            ram_code="ram-32gb-ddr5",
+            storage_code="ssd-2tb-gen4",
+            display_code="disp-nebula-240hz",
+            total_price=2449,
+            performance_index=92,
+            estimated_fps_cyberpunk=118,
+            estimated_fps_valorant=430,
+            customer_name="Esports Spec",
+            notes="Balanced 240Hz Nebula competitive rig",
+        ),
+        SavedBuild(
+            build_code="STRIX-APEX99",
+            laptop_id=laptop.id,
+            cpu_code="cpu-ultra9-275hx",
+            gpu_code="gpu-rtx-4080",
+            ram_code="ram-64gb-ddr5",
+            storage_code="ssd-4tb-raid0",
+            display_code="disp-nebula-240hz",
+            total_price=3659,
+            performance_index=99,
+            estimated_fps_cyberpunk=164,
+            estimated_fps_valorant=520,
+            customer_name="Creator Apex",
+            notes="Zero-compromise Unreal Engine & 4K RT build",
+        ),
+    ]
+    db.add_all(sample_builds)
+    db.commit()
