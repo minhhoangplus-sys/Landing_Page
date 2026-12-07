@@ -22,7 +22,7 @@ def seed_database(db: Session) -> None:
         gpu_tgp_watts=115,
         display='16" 2.5K WQXGA (2560×1600) 16:10 ROG Nebula Display · 300Hz · 3ms · 500 nits · 100% DCI-P3 · AGLR · G-SYNC',
         ram="DDR5-5600MHz SO-DIMM (2× Dual-Channel Upgradeable Slots, up to 64GB)",
-        storage="2TB M.2 NVMe™ PCIe® 4.0 SSD (+ Open Secondary M.2 Expansion Bay)",
+        storage="512GB – 2TB M.2 NVMe™ PCIe® 4.0 SSD (Up to 2TB Max · Dual M.2 Slots)",
         cooling="End-to-End Vapor Chamber · Sandwiched Full-Width Rear Heatsink · Tri-Fan Tech · Conductonaut Extreme Liquid Metal",
         audio="Dual Smart Amp Speakers w/ Dolby Atmos · Hi-Res Audio Certified · Two-Way AI Noise Cancelation",
         battery_wh=90,
@@ -33,7 +33,7 @@ def seed_database(db: Session) -> None:
         summary=(
             "The ASUS ROG Strix G16 (2025) G615JMX-0071C14900HX unites a 24-core Intel Core i9-14900HX, "
             "a full-wattage 115W NVIDIA GeForce RTX 5060 Laptop GPU with Blackwell DLSS 4 Multi Frame Generation, "
-            "a blazing 300Hz 2.5K ROG Nebula Display, 2TB PCIe 4.0 NVMe storage, and End-to-End Vapor Chamber "
+            "a blazing 300Hz 2.5K ROG Nebula Display, 512GB to 2TB PCIe 4.0 NVMe storage, and End-to-End Vapor Chamber "
             "liquid metal cooling inside a battle-ready 2025 G615 chassis."
         ),
     )
@@ -101,7 +101,7 @@ def seed_database(db: Session) -> None:
             full_name="Linh Nguyen",
             email="linh.creator@example.com",
             use_case="3D Rendering & 4K Editing",
-            notes="Interested in the 2TB SSD + 2.5K 100% DCI-P3 Nebula panel.",
+            notes="Interested in the 2TB max SSD option + 2.5K 100% DCI-P3 Nebula panel.",
         ),
     ]
     db.add_all(sample_inquiries)

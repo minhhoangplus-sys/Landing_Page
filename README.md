@@ -13,7 +13,7 @@ Dedicated marketing showcase for the **ASUS ROG Strix G16 (2025) — Model `G615
 - **CPU:** Intel® Core™ i9-14900HX (24 Cores / 32 Threads, up to 5.8 GHz, 36MB Cache)
 - **GPU:** NVIDIA® GeForce RTX™ 5060 Laptop GPU (8GB GDDR7, 115W Max TGP w/ Dynamic Boost, DLSS 4)
 - **Display:** 16" 2.5K WQXGA (2560×1600) 16:10 ROG Nebula Display · 300Hz · 3ms · 500 nits · 100% DCI-P3 · Pantone Validated · AGLR · G-SYNC
-- **Storage:** 2TB M.2 NVMe™ PCIe® 4.0 SSD (+ Secondary Open M.2 Bay)
+- **Storage:** 512GB – 2TB M.2 NVMe™ PCIe® 4.0 SSD (Up to 2TB Max · Dual M.2 Slots)
 - **Memory:** Dual-channel DDR5-5600MHz SO-DIMM (2× Upgradeable Slots, up to 64GB)
 - **Cooling:** End-to-End Vapor Chamber · Sandwiched Full-Width Rear Heatsink · Tri-Fan · Conductonaut Extreme Liquid Metal
 - **Audio:** Dual Smart Amp w/ Dolby Atmos · Hi-Res Audio Certified · Two-Way AI Noise Cancelation

@@ -69,10 +69,7 @@ export default function CoolingSection() {
         {/* Heading */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#FF004C]">
-              03 // COOLING · ROG INTELLIGENT COOLING (2025)
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
               Sustained Peak Boost.{" "}
               <span className="text-[#FF004C]">Whisper-Quiet Control.</span>
             </h2>
@@ -100,12 +97,12 @@ export default function CoolingSection() {
 
         {/* Interactive Thermal Cutaway + Acoustic Telemetry */}
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
-          {/* Cutaway X-Ray Airflow Diagram */}
+          {/* Thermal Airflow Video Showcase */}
           <div className="rounded-2xl border border-white/15 bg-[#0F1115] p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white">
                 <Wind className="h-4 w-4 text-sky-400" />
-                X-RAY CHASSIS AIRFLOW CUTAWAY
+                ROG INTELLIGENT COOLING AIRFLOW
               </div>
               <div className="flex items-center gap-4 font-mono text-[11px]">
                 <span className="flex items-center gap-1.5 text-sky-400">
@@ -119,227 +116,16 @@ export default function CoolingSection() {
               </div>
             </div>
 
-            {/* SVG Internal Thermal Cutaway */}
-            <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-[#0b0d11] p-4">
-              <svg
-                viewBox="0 0 680 320"
-                className="h-auto w-full"
-                role="img"
-                aria-label="ROG Strix G16 2025 End-to-End Vapor Chamber and Tri-Fan Airflow Cutaway"
-              >
-                {/* Chassis Outline */}
-                <rect
-                  x="30"
-                  y="40"
-                  width="620"
-                  height="250"
-                  rx="16"
-                  fill="#151922"
-                  stroke="#2b3242"
-                  strokeWidth="2"
-                />
-
-                {/* Full-Width Sandwiched Rear Heatsink */}
-                <rect
-                  x="65"
-                  y="46"
-                  width="550"
-                  height="28"
-                  rx="5"
-                  fill="#29121a"
-                  stroke="#FF004C"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="340"
-                  y="64"
-                  textAnchor="middle"
-                  fill="#ff7aa1"
-                  fontSize="11"
-                  fontFamily="monospace"
-                  fontWeight="700"
-                >
-                  SANDWICHED FULL-WIDTH REAR HEATSINK (0.1mm COPPER FINS · 169,388 mm²)
-                </text>
-
-                {/* End-to-End Vapor Chamber */}
-                <path
-                  d="M110 96 L570 96 L550 182 L130 182 Z"
-                  fill="rgba(255,0,76,0.12)"
-                  stroke="#FF004C"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 3"
-                />
-                <text
-                  x="340"
-                  y="116"
-                  textAnchor="middle"
-                  fill="#f4f6f9"
-                  fontSize="11"
-                  fontFamily="monospace"
-                  fontWeight="700"
-                >
-                  END-TO-END VAPOR CHAMBER
-                </text>
-
-                {/* CPU Die (Liquid Metal) */}
-                <rect
-                  x="195"
-                  y="128"
-                  width="110"
-                  height="42"
-                  rx="6"
-                  fill="#1f2430"
-                  stroke="#38bdf8"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="250"
-                  y="147"
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="10"
-                  fontFamily="monospace"
-                  fontWeight="700"
-                >
-                  i9-14900HX
-                </text>
-                <text
-                  x="250"
-                  y="162"
-                  textAnchor="middle"
-                  fill="#38bdf8"
-                  fontSize="9"
-                  fontFamily="monospace"
-                >
-                  LIQUID METAL (-15°C)
-                </text>
-
-                {/* GPU Die (Liquid Metal) */}
-                <rect
-                  x="375"
-                  y="128"
-                  width="115"
-                  height="42"
-                  rx="6"
-                  fill="#1f2430"
-                  stroke="#FF004C"
-                  strokeWidth="1.5"
-                />
-                <text
-                  x="432"
-                  y="147"
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="10"
-                  fontFamily="monospace"
-                  fontWeight="700"
-                >
-                  RTX 5060 · 115W
-                </text>
-                <text
-                  x="432"
-                  y="162"
-                  textAnchor="middle"
-                  fill="#ff7aa1"
-                  fontSize="9"
-                  fontFamily="monospace"
-                >
-                  LIQUID METAL
-                </text>
-
-                {/* Tri-Fan Rings */}
-                {[
-                  { cx: 115, cy: 148, label: "ARC FAN 1" },
-                  { cx: 340, cy: 204, label: "AUX FAN 3" },
-                  { cx: 565, cy: 148, label: "ARC FAN 2" },
-                ].map((fan) => (
-                  <g key={fan.label}>
-                    <circle
-                      cx={fan.cx}
-                      cy={fan.cy}
-                      r="34"
-                      fill="#0d1118"
-                      stroke="#38bdf8"
-                      strokeWidth="2"
-                      strokeDasharray={profile.id === "ambient" ? "none" : "6 4"}
-                    />
-                    <circle cx={fan.cx} cy={fan.cy} r="10" fill="#1e293b" />
-                    <text
-                      x={fan.cx}
-                      y={fan.cy + 47}
-                      textAnchor="middle"
-                      fill="#94a3b8"
-                      fontSize="9"
-                      fontFamily="monospace"
-                    >
-                      {fan.label}
-                    </text>
-                  </g>
-                ))}
-
-                {/* Cool-Zone WASD Region */}
-                <rect
-                  x="130"
-                  y="236"
-                  width="135"
-                  height="36"
-                  rx="6"
-                  fill="rgba(56,189,248,0.12)"
-                  stroke="#38bdf8"
-                  strokeWidth="1"
-                />
-                <text
-                  x="197"
-                  y="258"
-                  textAnchor="middle"
-                  fill="#7dd3fc"
-                  fontSize="10"
-                  fontFamily="monospace"
-                  fontWeight="700"
-                >
-                  COOL-ZONE WASD ({profile.wasdTemp})
-                </text>
-
-                {/* Animated Cool Intake Paths (Blue) */}
-                {profile.id !== "ambient" && (
-                  <>
-                    <path
-                      d="M115 288 L115 186"
-                      stroke="#38bdf8"
-                      strokeWidth="2.5"
-                      fill="none"
-                      className="animate-airflow"
-                    />
-                    <path
-                      d="M340 288 L340 242"
-                      stroke="#38bdf8"
-                      strokeWidth="2.5"
-                      fill="none"
-                      className="animate-airflow"
-                    />
-                    <path
-                      d="M565 288 L565 186"
-                      stroke="#38bdf8"
-                      strokeWidth="2.5"
-                      fill="none"
-                      className="animate-airflow"
-                    />
-
-                    {/* Animated Hot Exhaust Paths out Full-Width Rear (Crimson) */}
-                    {[120, 230, 340, 450, 560].map((x) => (
-                      <path
-                        key={x}
-                        d={`M${x} 46 L${x} 12`}
-                        stroke="#FF004C"
-                        strokeWidth="2.5"
-                        fill="none"
-                        className="animate-airflow"
-                      />
-                    ))}
-                  </>
-                )}
-              </svg>
+            {/* Official G16 Thermal Airflow Video */}
+            <div className="mt-5 overflow-hidden rounded-xl border border-white/10 bg-black">
+              <video
+                src="/videos/G_16_New_Flow_Green.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="block h-auto w-full object-cover"
+              />
             </div>
 
             {/* Interactive Acoustic Mode Switcher */}

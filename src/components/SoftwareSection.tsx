@@ -124,10 +124,7 @@ export default function SoftwareSection() {
         {/* Heading */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#FF004C]">
-              06 // SOFTWARE · ROG ARMOURY CRATE &amp; AURA SYNC
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
               Your Rig. Tuned to Your{" "}
               <span className="text-[#FF004C]">Exact Playstyle.</span>
             </h2>

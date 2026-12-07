@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "ASUS ROG Strix G16 (2025) G615JMX-0071C14900HX | Official Showcase",
   description:
-    "Explore the ASUS ROG Strix G16 (2025) G615JMX-0071C14900HX: Intel Core i9-14900HX, NVIDIA GeForce RTX 5060 115W TGP, 16-inch 2.5K 300Hz ROG Nebula Display, 2TB PCIe 4.0 SSD, End-to-End Vapor Chamber Cooling, Wi-Fi 7, and Thunderbolt 4.",
+    "Explore the ASUS ROG Strix G16 (2025) G615JMX-0071C14900HX: Intel Core i9-14900HX, NVIDIA GeForce RTX 5060 115W TGP, 16-inch 2.5K 300Hz ROG Nebula Display, 512GB–2TB PCIe 4.0 SSD, End-to-End Vapor Chamber Cooling, Wi-Fi 7, and Thunderbolt 4.",
 };
 
 export default function RootLayout({

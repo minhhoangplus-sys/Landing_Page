@@ -6,16 +6,15 @@ import {
   BookmarkCheck,
   Check,
   Copy,
-  Database,
   Loader2,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import { FormEvent, useState } from "react";
 
 interface ReserveSectionProps {
   product: ProductSpec | null;
   reservationCount: number;
-  dbEngine: string | null;
   onReservationCreated?: (inquiry: ProductInquiry) => void;
 }
 
@@ -29,7 +28,6 @@ const USE_CASES = [
 export default function ReserveSection({
   product,
   reservationCount,
-  dbEngine,
   onReservationCreated,
 }: ReserveSectionProps) {
   const [fullName, setFullName] = useState("");
@@ -63,7 +61,7 @@ export default function ReserveSection({
         ["Graphics (GPU)", "NVIDIA® GeForce RTX™ 5060 Laptop GPU (8GB GDDR7, 115W Max TGP)"],
         ["Display", '16" 2.5K WQXGA (2560×1600) 16:10 ROG Nebula · 300Hz · 3ms · 100% DCI-P3'],
         ["Memory (RAM)", "DDR5-5600MHz SO-DIMM (2× Dual-Channel Upgradeable Slots, up to 64GB)"],
-        ["Storage", "2TB M.2 NVMe™ PCIe® 4.0 SSD (+ Open Secondary M.2 Bay)"],
+        ["Storage", "512GB – 2TB M.2 NVMe™ PCIe® 4.0 SSD (Up to 2TB Max · Dual M.2 Slots)"],
         ["Cooling System", "End-to-End Vapor Chamber · Full-Width Sandwiched Heatsink · Tri-Fan · Liquid Metal"],
         ["Audio", "Dual Smart Amp w/ Dolby Atmos · Hi-Res Certified · Two-Way AI Noise Cancelation"],
         ["Battery", "90Wh 4-Cell Li-ion · 100W USB-C PD · 0–50% in 30 min"],
@@ -87,7 +85,7 @@ export default function ReserveSection({
         }),
       });
       if (!res.ok) {
-        throw new Error(`API returned ${res.status}`);
+        throw new Error("Unable to submit your request right now.");
       }
       const created: ProductInquiry = await res.json();
       setTicket(created);
@@ -95,12 +93,8 @@ export default function ReserveSection({
       setFullName("");
       setEmail("");
       setNotes("");
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? `Could not submit reservation (${err.message}).`
-          : "Could not reach backend API."
-      );
+    } catch {
+      setError("Could not submit your reservation right now. Please try again.");
     } finally {
       setSubmitting(false);
     }
@@ -124,20 +118,16 @@ export default function ReserveSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#FF004C]">
-              OFFICIAL FACTORY CONFIGURATION // G615JMX-0071C14900HX
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
               Verified Spec Sheet &amp;{" "}
               <span className="text-[#FF004C]">Priority Reservation</span>
             </h2>
           </div>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#181B22] px-4 py-2 font-mono text-xs text-zinc-300">
-            <Database className="h-3.5 w-3.5 text-[#FF004C]" />
+            <Users className="h-3.5 w-3.5 text-[#FF004C]" />
             <span>
-              <strong className="text-white">{reservationCount}</strong> priority requests logged
-              {dbEngine ? ` (${dbEngine === "postgresql" ? "PostgreSQL" : "FastAPI DB"})` : ""}
+              <strong className="text-white">{reservationCount}</strong> priority requests registered
             </span>
           </div>
         </div>
@@ -283,7 +273,7 @@ export default function ReserveSection({
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Submitting to FastAPI...
+                      Submitting Request...
                     </>
                   ) : (
                     <>
@@ -321,7 +311,7 @@ export default function ReserveSection({
                   <p className="mt-1.5 text-xs text-zinc-200">
                     Thank you, <strong>{ticket.full_name}</strong>! Your inquiry for{" "}
                     <span className="font-mono text-white">{ticket.sku}</span> ({ticket.use_case}
-                    ) is saved in the database.
+                    ) has been registered.
                   </p>
                 </div>
               )}

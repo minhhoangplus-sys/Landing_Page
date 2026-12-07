@@ -18,7 +18,6 @@ export default function HomePage() {
   const [product, setProduct] = useState<ProductSpec | null>(null);
   const [benchmarks, setBenchmarks] = useState<GameBenchmark[]>([]);
   const [reservationCount, setReservationCount] = useState<number>(2);
-  const [dbEngine, setDbEngine] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -32,7 +31,6 @@ export default function HomePage() {
           setProduct(data.product);
           setBenchmarks(data.benchmarks);
           setReservationCount(data.reservation_count);
-          setDbEngine(data.db_engine);
         }
       } catch {
         // Fallback static specs keep page usable even if API is momentarily unavailable
@@ -47,7 +45,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-[#0F1115] text-[#F4F6F9]">
-      <Navbar dbEngine={dbEngine} />
+      <Navbar />
       <main>
         <HeroSection />
         <PerformanceSection benchmarks={benchmarks} />
@@ -60,7 +58,6 @@ export default function HomePage() {
         <ReserveSection
           product={product}
           reservationCount={reservationCount}
-          dbEngine={dbEngine}
           onReservationCreated={() => setReservationCount((c) => c + 1)}
         />
       </main>

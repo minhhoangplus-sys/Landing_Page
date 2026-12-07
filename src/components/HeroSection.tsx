@@ -4,7 +4,7 @@ const HERO_SPECS = [
   { icon: Cpu, value: "Core i9-14900HX", label: "24 Cores / 32 Threads · 5.8 GHz" },
   { icon: Zap, value: "RTX 5060 · 115W", label: "8GB GDDR7 · DLSS 4 Multi Frame Gen" },
   { icon: Monitor, value: '16" 2.5K 300Hz', label: "ROG Nebula · 3ms · 100% DCI-P3" },
-  { icon: HardDrive, value: "2TB PCIe 4.0 SSD", label: "Dual M.2 Slots · Windows 11 Pro" },
+  { icon: HardDrive, value: "512GB–2TB SSD", label: "PCIe 4.0 NVMe · Dual M.2 Slots" },
 ];
 
 export default function HeroSection() {
@@ -36,7 +36,7 @@ export default function HeroSection() {
               <strong className="text-white">Intel® Core™ i9-14900HX</strong>, full-wattage{" "}
               <strong className="text-white">115W NVIDIA® GeForce RTX™ 5060</strong>, and a{" "}
               <strong className="text-white">300Hz 2.5K ROG Nebula Display</strong> with{" "}
-              <strong className="text-white">2TB NVMe Gen 4 storage</strong>. Every watt, vent,
+              <strong className="text-white">512GB to 2TB NVMe Gen 4 storage</strong>. Every watt, vent,
               and port engineered to turn raw specs into in-game dominance.
             </p>
 
@@ -45,7 +45,7 @@ export default function HeroSection() {
                 href="#performance"
                 className="rog-clip group inline-flex items-center gap-2 bg-[#FF004C] px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.15em] text-white shadow-[0_0_28px_rgba(255,0,76,0.45)] transition hover:bg-[#ff1f62] hover:shadow-[0_0_38px_rgba(255,0,76,0.65)]"
               >
-                Explore 7-Pillar Deep Dive
+                Explore Features
                 <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
               <a
@@ -100,7 +100,7 @@ export default function HeroSection() {
                     End-to-End Vapor Chamber · Tri-Fan
                   </span>
                   <span className="rounded bg-[#FF004C]/90 px-2.5 py-1 font-bold text-white">
-                    300Hz 2.5K Nebula · 2TB SSD
+                    300Hz 2.5K Nebula · Up to 2TB SSD
                   </span>
                 </div>
               </div>

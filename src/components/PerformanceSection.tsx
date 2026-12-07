@@ -49,7 +49,7 @@ const FALLBACK_BENCHMARKS: GameBenchmark[] = [
 
 const STAT_CALLOUTS = [
   { value: "115W Max TGP", label: "RTX 5060 · 100W + 15W Boost" },
-  { value: "2TB + Dual M.2", label: "PCIe 4.0 NVMe · Easy Upgrade" },
+  { value: "512GB–2TB NVMe", label: "PCIe 4.0 · Dual M.2 Upgrade" },
   { value: "300+ FPS", label: "Esports-Ready Frame Pacing" },
 ];
 
@@ -67,10 +67,7 @@ export default function PerformanceSection({ benchmarks }: PerformanceSectionPro
         {/* Section Eyebrow & Headline */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#FF004C]">
-              01 // PERFORMANCE &amp; SPEC · G615JMX-0071C14900HX
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
               Full-Wattage Firepower.{" "}
               <span className="text-[#FF004C]">Zero Compromise.</span>
             </h2>
@@ -126,9 +123,9 @@ export default function PerformanceSection({ benchmarks }: PerformanceSectionPro
                 </h3>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-zinc-300 sm:text-sm">
-                Ships with a spacious{" "}
-                <strong className="text-white">2TB PCIe® 4.0 NVMe™ M.2 SSD</strong> (up to 7,000
-                MB/s) plus an open secondary M.2 slot and dual{" "}
+                Available from{" "}
+                <strong className="text-white">512GB up to 2TB PCIe® 4.0 NVMe™ M.2 SSD</strong>{" "}
+                (up to 7,000 MB/s) plus an open secondary M.2 slot and dual{" "}
                 <strong className="text-white">DDR5-5600MHz SO-DIMM</strong> slots (upgradeable
                 up to 64GB) behind the 2025 easy-access bottom panel.
               </p>
@@ -174,7 +171,7 @@ export default function PerformanceSection({ benchmarks }: PerformanceSectionPro
                   REAL-WORLD FPS BENCHMARKS
                 </div>
                 <p className="mt-1 text-xs text-zinc-400">
-                  G615JMX-0071C14900HX · Turbo 115W · Live DB Proof Points
+                  Turbo 115W · Verified In-Game Testing
                 </p>
               </div>
 

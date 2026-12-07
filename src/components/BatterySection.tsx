@@ -35,10 +35,7 @@ export default function BatterySection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="max-w-2xl">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#FF004C]">
-            05 // BATTERY &amp; SMART POWER · 90Wh + ADVANCED OPTIMUS
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
+          <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">
             Unplug Without <span className="text-[#FF004C]">Anxiety.</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
