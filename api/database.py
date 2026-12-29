@@ -16,15 +16,38 @@ load_dotenv(_ROOT / ".env", override=False)
 def _resolve_database_url() -> tuple[str, str]:
     """
     Resolve the SQLAlchemy database URL.
-    - Uses DATABASE_URL / POSTGRES_URL (Vercel Marketplace / Neon / Supabase / local Postgres) when set.
+    - Checks standard names (DATABASE_URL, POSTGRES_URL, POSTGRES_PRISMA_URL)
+      as well as prefixed Vercel Marketplace / Neon names (e.g. LANDING_DATABASE_URL, *_DATABASE_URL).
     - Falls back to a local SQLite database for zero-config local preview if no Postgres URL is provided.
     """
-    raw_url = (
-        os.getenv("DATABASE_URL")
-        or os.getenv("POSTGRES_URL")
-        or os.getenv("POSTGRES_PRISMA_URL")
-        or ""
-    ).strip()
+    candidate_keys = [
+        "DATABASE_URL",
+        "POSTGRES_URL",
+        "POSTGRES_PRISMA_URL",
+        "LANDING_DATABASE_URL",
+        "LANDING_POSTGRES_URL",
+    ]
+
+    raw_url = ""
+    for key in candidate_keys:
+        val = (os.getenv(key) or "").strip()
+        if val:
+            raw_url = val
+            break
+
+    # Fallback: detect any custom-prefixed Vercel/Neon Postgres URL (e.g. MYAPP_DATABASE_URL)
+    if not raw_url:
+        for key, val in sorted(os.environ.items()):
+            upper = key.upper()
+            cleaned = (val or "").strip()
+            if (
+                (upper.endswith("_DATABASE_URL") or upper.endswith("_POSTGRES_URL"))
+                and not upper.endswith("_UNPOOLED")
+                and not upper.endswith("_NO_SSL")
+                and (cleaned.startswith("postgres://") or cleaned.startswith("postgresql://"))
+            ):
+                raw_url = cleaned
+                break
 
     if raw_url:
         if raw_url.startswith("postgres://"):
